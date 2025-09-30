@@ -1,0 +1,82 @@
+[
+    {
+        "index": "0",
+        "title": "메인",
+        "name": "jsp작업모음",
+        "enName": "home",
+        "path": "/jsp/user/pages/main/",
+        "pathKey": "home",
+        "nav": {
+            "visible": false,
+            "group": {
+                "groupName": []
+            }
+        },
+        "prepare": false,
+        "level": 0
+    },
+    {
+        "index": "1",
+        "title": "메인",
+        "name": "메인모음",
+        "enName": "main",
+        "path": "/jsp/user/pages/main/",
+        "pathKey": "main",
+        "nav": {
+            "visible": true,
+            "group": {
+                "groupName": ["main"]
+            }
+        },
+        "prepare": false,
+        "level": 1
+    },
+    {
+        "index": "2",
+        "title": "메인1",
+        "name": "메인1",
+        "enName": "main1",
+        "path": "/jsp/user/pages/main/1/",
+        "pathKey": "main1",
+        "nav": {
+            "visible": true,
+            "group":{
+                    "groupName": ["main"]
+            }
+        },
+        "prepare": false,
+        "level": 2
+    },
+    {
+        "index": "3",
+        "title": "메인2",
+        "name": "메인2",
+        "enName": "main2",
+        "path": "/jsp/user/pages/main/2/",
+        "pathKey": "main2",
+        "nav": {
+            "visible": true,
+            "group":{
+                    "groupName": ["main"]
+            }
+        },
+        "prepare": false,
+        "level": 2
+    },
+    {
+        "index": "4",
+        "title": "게시판",
+        "name": "게시판",
+        "enName": "board",
+        "path": "/jsp/user/pages/board/",
+        "pathKey": "board",
+        "nav": {
+            "visible": true,
+            "group":{
+                    "groupName": ["board"]
+            }
+        },
+        "prepare": false,
+        "level": 1
+    }
+]

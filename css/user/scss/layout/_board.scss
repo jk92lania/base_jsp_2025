@@ -1,0 +1,361 @@
+
+@use '../main' as *;
+
+
+/* scss 게시판 */
+
+$HeightListCard: 66;
+$HeightListCardPad: 50;
+
+.board {
+    display: grid;
+    grid-template-columns: 1fr;
+    color: $colorGray2;
+    transition: all .3s;
+    @include pad {
+        font-size: #{$fontsizePad}px;
+        letter-spacing: -#{$fontsizePad * 0.05}px;
+    }
+    &[data-type="list"] {
+        &[data-list-type="normal"] {
+
+            .board {
+
+                &-card {
+                    min-height: #{$HeightListCard}px;
+                    @include pad {
+                        min-height: #{$HeightListCardPad}px;
+                    }
+                    &.head {
+                        min-height: #{$HeightListCard}px;
+                        font-weight: 700;
+                        color: $colorMainBlack;
+                        @include pad {
+                            min-height: #{$HeightListCardPad}px;
+                        }
+                    }
+                }
+                &-col {
+                    gap: 5px;
+                    &[data-col-idx="num"] {
+
+                        .img-wrap.notice {
+                            display: block;
+                            height: 22px;
+                            @include pad {
+                                height: 16px;
+                            }
+
+                            img {
+                                height: 100%;
+                            }
+                        }
+                    }
+                    &:not([data-col-idx="tit"]) {
+                        flex: (100 / $sizeLayout) (100 / $sizeLayout) 70px;
+                        @include pad {
+                            flex: (50 / $sizePad) (50 / $sizePad) 30px;
+                        }
+                    }
+
+                    .img-wrap {
+                        display: flex;
+                    }
+
+                    &s {
+                    }
+                }
+            }
+        }
+        &[data-list-type="lefthead"] {
+
+            dt.board-col {
+                flex: 0.05 0.05 120px;
+                position: relative;
+                padding-left: #{4 + 10}px;
+                color: rgba($color: $colorMainBlack, $alpha: 0.5);
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0%;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    display: block;
+                    width: 4px;
+                    height: 4px;
+                    border-radius: 50%;
+                    background-color: #8E8E8E;
+                }
+            }
+            .board {
+
+                &-card {
+                    min-height: #{$heightBtn}px;
+                    @include pad {
+                        min-height: #{$heightBtnPad}px;
+                    }
+                    // &.head {
+                    //     min-height: #{$HeightListCard}px;
+                    //     font-weight: 700;
+                    //     color: $colorMainBlack;
+                    //     @include pad {
+                    //         min-height: #{$HeightListCardPad}px;
+                    //     }
+                    // }
+                    padding: #{5}px #{20}px;
+                }
+                &-col {
+                    justify-content: flex-start;
+                    // &[data-col-idx="num"] {
+
+                    //     .img-wrap.notice {
+                    //         display: block;
+                    //         height: 22px;
+                    //         @include pad {
+                    //             height: 16px;
+                    //         }
+
+                    //         img {
+                    //             height: 100%;
+                    //         }
+                    //     }
+                    // }
+                    // &:not([data-col-idx="tit"]) {
+                    //     flex: (100 / $sizeLayout) (100 / $sizeLayout) 70px;
+                    //     @include pad {
+                    //         flex: (50 / $sizePad) (50 / $sizePad) 30px;
+                    //     }
+                    // }
+
+                    .img-wrap {
+                        display: flex;
+                    }
+
+                    &s {
+                        font-weight: 500;
+                        color: $colorBlackMain;
+                    }
+                }
+            }
+        }
+
+        .board {
+
+            &-card {
+                border-bottom: 1px solid #ddd;
+                padding: 5px 0;
+                &.head {
+                    min-height: #{$layoutPadding}px;
+                    font-weight: 700;
+                    @include pad {
+                        display: none;
+                    }
+
+                    .board {
+
+                        &-col {
+                            &[data-col-idx="tit"] {
+                                justify-content: center;
+                            }
+                        }
+                    }
+                }
+                &[data-idx="empty"] {
+                    @include flex-all-center;
+                    flex-direction: column;
+                    gap: #{20}px;
+                    height: auto;
+                    padding: #{100}px 30px;
+                    @include pad {
+                        gap: #{10}px;
+                        padding: #{30}px #{10}px;
+                    }
+
+                    // .board {
+
+                    //     &-col {
+                    //         &[data-col-idx="thumbnail"] {
+                    //             img {
+                    //                 display: none;
+                    //             }
+                    //         }
+                    //         &[data-col-idx="tit"] {
+                    //             grid-column: 1 / -1;
+                    //             justify-content: center;
+                    //         }
+                    //         &:not([data-col-idx="tit"]) {
+                    //             display: none;
+                    //         }
+                    //     }
+                    // }
+                    .img-wrap {
+                        
+                        img {
+
+                        }
+                    }
+                    .txt {
+                        font-size: #{$fontsize - 2}px;
+                        letter-spacing: -#{($fontsize - 2) * 0.04}px;
+                        color: rgba($color: $colorMainBlack, $alpha: 0.3);
+                        @include pad {
+                            font-size: #{$fontsizePad - 2}px;
+                        }
+                    }
+                }
+            }
+            &-col {
+                flex: 1;
+                min-width: 0;
+                @include flex-all-center;
+                &[data-col-idx="tit"] {
+                    justify-content: flex-start;
+
+                    .col-plate {
+                        min-width: 0;
+                        @include line-skip;
+                    }
+                    .info-list {
+                        display: flex;
+                        align-items: center;
+                        gap: 20px;
+                        font-weight: 500;
+                        font-size: #{$fontsize - 2}px;
+                        letter-spacing: 0;
+                        @include pad {
+                            font-size: #{$fontsizePad - 2}px;
+                        }
+
+                        dt {
+                            color: rgba($color: $colorMainBlack, $alpha: 0.4);
+                        }
+                        dd {
+                            color: $colorGray;
+                        }
+                    }
+                }
+
+                &s {
+                    display: flex;
+                    gap: 5px;
+                    height: 100%;
+                }
+            }
+        }
+    }
+    &[data-type="grid"] {
+        $ratioThumbnailW: 300;
+        $ratioThumbnailH: 240;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        &[data-grid-type="normal"] {
+
+            .board {
+
+                &-card {
+                    border: 2px solid #ddd;
+                    padding: 15px 10px;
+                }
+                &-col {
+                    &[data-col-idx="num"] {
+                        display: none;
+                    }
+                    &[data-col-idx="thumbnail"] {
+                        aspect-ratio: #{$ratioThumbnailW} / #{$ratioThumbnailH};
+                        overflow: hidden;
+
+                        img {
+                            @include absolute-all-center;
+                            object-fit: cover;
+                            min-width: #{$ratioThumbnailW * 1.2}px;
+                            min-height: #{$ratioThumbnailH * 1.2}px;
+                            height: 100%;
+                        }
+                    }
+                    &[data-col-idx="tit"] {
+                        margin-top: 10px;
+                        margin-bottom: 6px;
+                    }
+                }
+            }
+        }
+
+        .board {
+
+            &-card {
+                &.head {
+                    display: none;
+                }
+            }
+        }
+    }
+    
+    &-wrap {
+        position: relative;
+        &:has( .board[data-type="list"] ) {
+            border-top: 1px solid $colorMainBlack;
+        }
+    }
+    &-card {
+        min-width: 0;
+        transition: all .3s;
+    }
+    &-col {
+        position: relative;
+        transition: all .3s;
+        &[data-col-idx] {}
+        &[data-col-idx="tit"] {
+            font-size: #{$fontsize}px;
+            color: $colorMainBlack;
+            overflow: hidden;
+            @include pad {
+                font-size: #{$fontsizePad}px;
+                letter-spacing: -#{$fontsizePad * 0.05}px
+            }
+            
+            p {
+                @include line-skip;
+
+            }
+        }
+
+        > img {
+            width: 100%;
+        }
+
+        &s {
+        }
+    }
+    &-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 0;
+    }
+    &-total {
+        font-weight: 500;
+        color: rgba($color: $colorMainBlack, $alpha: 0.7);
+        letter-spacing: 0;
+        @include pad {
+            font-size: #{$fontsizePad}px;
+        }
+
+        &-num {
+            font-weight: 700;
+            color: #00155E;
+        }
+    }
+    &-controller {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .icon {
+            font-size: #{$fontsize}px;
+        }
+    }
+}
+
+
+/* scss 게시판 */

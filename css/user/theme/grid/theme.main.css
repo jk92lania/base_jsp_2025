@@ -1,0 +1,43 @@
+@charset "UTF-8";
+/* scss 수정 */
+.wrap-main {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(30px, auto) minmax(auto, 1440px) minmax(30px, auto);
+  grid-template-rows: 100px minmax(200px, auto) 300px;
+}
+.wrap-main .header {
+  grid-column: 1/4;
+  grid-row: 1/2;
+  background-color: rgba(42, 189, 194, 0.2);
+}
+.wrap-main .main {
+  grid-column: 1/4;
+  grid-row: 2/3;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(30px, auto) repeat(10, minmax(auto, 144px)) minmax(30px, auto);
+}
+.wrap-main .main-full {
+  grid-column: 1/13;
+  background-color: rgba(0, 74, 156, 0.6);
+}
+.wrap-main .side-left {
+  grid-column: 1/2;
+  background-color: rgba(245, 139, 0, 0.8);
+}
+.wrap-main .side-right {
+  grid-column: 3/4;
+  background-color: rgba(245, 139, 0, 0.8);
+}
+.wrap-main .footer {
+  grid-column: 1/4;
+  grid-row: 3/4;
+  background-color: rgba(171, 81, 3, 0.8);
+}
+.wrap-main .sect-layout {
+  grid-column: 2/12;
+  background-color: rgba(230, 232, 239, 0.4);
+}
+
+/* //scss 수정 */

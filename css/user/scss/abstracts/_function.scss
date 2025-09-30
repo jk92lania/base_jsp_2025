@@ -1,0 +1,58 @@
+
+@use 'variable' as *;
+
+// @function dummy($condition) {
+//     @if $condition {
+//       @return true;
+//     }
+//     @return false;
+//   }
+
+
+// @function transNum($px, $step) {
+//     @if $step == laptop {
+//         @return calc($px / 10 * 48 / 44 * 1rem);
+//     }
+//     @else if $step == pad {
+//         @return calc($px / 10 * 48 / 40 * 1rem);
+//     }
+//     @else if $step == mobile {
+//         @return calc($px / 10 * 48 / 32 * 1rem);
+//     }
+//     @else {
+//         @return calc($px / 10 * 1rem);
+//     }
+
+// }
+
+@function px($px) {
+    // px 계산용, 현재 #{}px로 대체
+    @return calc($px * 1px);
+}
+
+@function layoutW($step) {
+    // 반응형에 따른 layout 너비 수치
+    @if $step == pc {
+        @return #{$sizeLayout}px;
+    }
+    @else if $step == laptop {
+        @return calc(100vw - #{$layoutPaddingLaptop}px * 2);
+    }
+    @else if $step == mobile {
+        @return calc(100vw - #{$layoutPadding}px * 2);
+    }
+    @else {
+        @return calc(100vw - #{$layoutPaddingMobile}px * 2);
+    }
+}
+
+
+
+@function maxColumns($grid) {
+    $max : 0;
+    @each $list in $grid {
+        $max : max(length($list), $max);
+    }
+
+    @return $max;
+}

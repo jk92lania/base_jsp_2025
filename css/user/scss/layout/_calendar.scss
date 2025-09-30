@@ -1,0 +1,465 @@
+
+@use '../abstracts/index' as *;
+
+
+/* scss 달력 */
+$seven: 7;
+$boxMinH: 155;
+$colorSat: $colorMain;
+$colorSun: #C21616;
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat($seven, 1fr);
+    &:has(+ .calendar-legend) {
+        padding-bottom: 20px;
+    }
+    
+    // size 큰사이즈
+    &.calendar-big {
+
+        .calendar {
+            @include pad {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            &:has(+ .calendar-legend) {
+                @include pad {
+                    padding-bottom: #{$layoutPaddingMobile}px;
+                }
+            }
+
+            &-top {
+                padding-bottom: #{24}px;
+                @include pad {
+                    padding-bottom: #{15}px;
+                }
+    
+                &-date {
+                    @include flex-all-center;
+                    gap: #{$fontsizeTop * 0.75}px;
+    
+                    .date-plate {
+                        font-family: $fontFamilyMain, sans-serif;
+                        font-weight: 700;
+                        font-size: #{$fontsizeTop}px;
+                        letter-spacing: 0;
+                        color: $colorBlack;
+                        line-height: #{$fontsizeTop * 1.25}px;
+                        @include pad {
+                            font-size: #{$fontsizeTopPad - 2}px;
+                        }
+                    }
+                }
+            }
+            
+            &-head {
+                position: relative;
+                padding: #{20}px #{10}px;
+                font-weight: 600;
+                font-size: #{$fontsize - 2}px;
+                letter-spacing: 0;
+                color: #000;
+                @include pad {
+                    display: none;
+                }
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 50%;
+                    bottom: 0;
+                    transform: translateX(-50%);
+                    display: block;
+                    width: calc(100% - #{10 * 2}px);
+                    height: 1px;
+                    background-color: #000;
+                }
+            }
+    
+            &-box {
+                position: relative;
+                min-width: 0;
+                min-height: #{$boxMinH}px;
+                border: 1px solid #E3E3E3;
+                padding: #{12}px;
+                @include pad {
+                    display: flex;
+                    gap: #{20}px;
+                    min-height: 85px;
+                    padding: #{10}px;
+                    border: unset;
+                    border-bottom: 1px solid #dddddd;
+                }
+                &:nth-child(n + #{$seven * 2 + 1}) {
+                    border-top: unset;
+                }
+                &:not(:nth-child(#{$seven}n)) {
+                    border-right: unset;
+                }
+                
+                &.today {
+                    &::before {
+                        content: "Today";
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        width: 60px;
+                        height: 25px;
+                        background-color: $colorMain;
+                        color: #fff;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 13px;
+                        font-weight: 600;
+                        font-family: $fontFamilyMain, serif;
+                        @include pad {
+                            display: none;
+                        }
+                    }
+    
+                    &-head {
+                        display: none;
+                        @include pad {
+                            display: flex;
+                            border-top: 1px solid #222;
+                            border-bottom: 1px solid #222;
+                        }
+                    }
+                }
+                &.box {
+                    
+                    &-before, &-after {
+                        @include pad {
+                            display: none;
+                        }
+                    }
+                }
+            }
+    
+            &-date {
+                font-family: $fontFamilyMain, serif;
+                font-size: #{$fontsize}px;
+                color: #444;
+                
+                &-wrap {
+                    position: relative;
+                    @include pad {
+                        flex: 0 0 #{70}px;
+                        display: flex;
+                        justify-content: center;
+                        flex-direction: column;
+                        // width: #{70}px;
+                        &::before {
+                            content: "";
+                            position: absolute;
+                            right: 0px;
+                            top: 0px;
+                            width: 1px;
+                            height: 100%;
+                            background-color: #dddddd;
+                        }
+                    }
+                }
+            }
+    
+            &-day {
+                display: none;
+                font-family: $fontFamilyMain, serif;
+                @include pad {
+                    display: flex;
+                    font-size: #{$fontsizePad - 2}px;
+                    color: rgba($color: $colorBlackMain, $alpha: 0.3);
+                }
+            }
+    
+            &-event {
+                position: relative;
+                display: flex;
+                align-items: flex-start;
+                gap: 5px;
+                min-width: 0;
+    
+                .icon {
+                    position: relative;
+                    width: #{20}px;
+                    min-width: #{20}px;
+                    height: #{20}px;
+    
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+                .txt {
+                    min-width: 0;
+                    @include line-skip;
+                    word-break: break-all;
+                    @include laptop {
+                        white-space: unset;
+                        @include line-skip(2);
+                    }
+                    @include pad {
+                        font-size: #{$fontsizePad}px;
+                        line-height: #{20}px;
+                    }
+                }
+                .tag-wrap {
+                    margin-top: #{6 * 0.5}px;
+                }
+    
+                &s {
+                    display: flex;
+                    flex-direction: column;
+                    gap: #{9}px;
+                    min-width: 0;
+                    margin-top: #{10}px;
+                    @include pad {
+                        justify-content: center;
+                        gap: #{12}px;
+                        margin-top: unset;
+                    }
+                }
+            }
+    
+            &-legend {
+                display: flex;
+                justify-content: flex-end;
+                gap: 20px;
+                @include pad {
+                    font-size: #{$fontsizePad}px;
+                }
+    
+                &-box {
+                    @include flex-all-center;
+                    gap: 5px;
+                }
+            }    
+        }
+    }
+    // size 큰사이즈
+    
+    // size 작은사이즈
+    &.calendar-mini {
+
+        .day {
+            &-sat {
+                color: $colorSat;
+            }
+            &-sun {
+                color: $colorSun;
+            }
+            &-totay {
+                
+            }
+            &-event {
+
+                .calendar-event {
+                    border-top: 1PX solid $colorMain;
+                }
+            }
+        }
+        .calendar {
+    
+            &-head {
+                @include flex-all-center;
+                aspect-ratio: 1 / 1;
+                font-weight: 500;
+                font-size: #{$fontsize - 1}px;
+                letter-spacing: -#{($fontsize - 1) * 0.02}px;
+                border-bottom: 1px solid #F5F7FC;
+            }
+    
+            &-box {
+                position: relative;
+                min-width: 0;
+                width: 100%;
+                height: 100%;
+                @include flex-all-center;
+                flex-direction: column;
+                font-size: #{$fontsize - 1}px;
+                letter-spacing: -#{($fontsize - 1) * 0.02}px;
+    
+                &.day-today {
+                    border-radius: #{1}rem;
+                    background-color: $colorMain;
+    
+                    &-head {
+                    }
+                }
+                &.box {
+                    
+                    &-before, &-after {
+                    }
+                }
+                &.day-event {
+                    &.day-today {
+
+                        .calendar-date {
+                            color: #fff;
+                            &::before {
+                                background-color: #fff;
+                            }
+                        }
+                    }
+                    &.day-sat {
+                        .calendar-date {
+                            color: $colorSat;
+                        }
+                    }
+                    &.day-sun {
+                        .calendar-date {
+                            color: $colorSun;
+                        }
+                    }
+
+                    .calendar-date {
+                        color: $colorBlackMain;
+                        &::before {
+                            background-color: $colorMain;
+                        }
+                    }
+                }
+
+
+                &-wrap {
+                    aspect-ratio: 10 / 8;
+                    padding: #{4 * 0.1}rem #{7 * 0.1}rem;
+                    @include pad {
+                        padding: #{0 * 0.1}rem #{3 * 0.1}rem;
+                    }
+                }
+    
+            }
+            
+            &-date {
+                color: #D5DBE9;
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    bottom: -1px;
+                    display: block;
+                    width: 100%;
+                    height: 2px;
+                    background-color: transparent;
+                    border-radius: 25px;
+                }
+                &.day-sat {
+                    color: rgba($color: $colorSat, $alpha: 0.3);
+                }
+                &.day-sun {
+                    color: #E9BFBF;
+                }
+                
+                &-wrap {
+                    position: relative;
+                }
+            }
+    
+            &-day {
+                display: none;
+            }
+    
+            &-event {
+    
+                .icon {
+                }
+                .txt {
+                }
+                .tag-wrap {
+                }
+    
+                &s {
+                    height: 2px;
+                    background-color: transparent;
+                }
+            }
+    
+            &-legend {
+    
+                &-box {
+                }
+            }
+        }
+
+    }
+    // size 작은사이즈
+    
+    
+
+    &-top {
+
+        &-date {
+
+            .date-plate {
+            }
+        }
+    }
+
+    &-head {
+    }
+
+    &-box {
+        position: relative;
+        min-width: 0;
+
+        &.today {
+            &::before {
+                content: "Today";
+                position: absolute;
+                top: 0;
+                right: 0;
+                background-color: $colorMain;
+                color: #fff;
+                @include flex-all-center;
+                font-size: #{$fontsizeSub}px;
+                font-family: $fontFamilyMain, serif;
+                @include pad {
+                    display: none;
+                }
+            }
+
+            &-head {
+            }
+        }
+        &.box {
+            
+            &-before, &-after {
+            }
+        }
+
+    }
+
+    &-date {
+        
+        &-wrap {
+            position: relative;
+        }
+    }
+
+    &-day {
+    }
+
+    &-event {
+
+        .icon {
+        }
+        .txt {
+        }
+        .tag-wrap {
+        }
+
+        &s {
+        }
+    }
+
+    &-legend {
+
+        &-box {
+        }
+    }
+}
+
+/* scss 달력 */
+

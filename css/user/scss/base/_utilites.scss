@@ -1,0 +1,350 @@
+@charset "UTF-8";
+@use '../abstracts/' as *;
+
+/* tag */
+html {
+    // /* 영어+숫자+특수문자, 한글, 나머지 */
+    font-family: $fontFamilyMain, sans-serif;
+    font-size: 10px;
+    // font-size: #{$sizeMaxPad * 0.01 * 0.1}px; // 100% == 540
+    // font-size: #{$sizeMobile * 0.01 * 0.1 * 1.38}px; // 100% == 360
+    // // @include padMax {
+    // //     font-size: calc(1vw / $sizeMaxPad * 100); // 100% == 1920px
+    // // }
+    // // @include mobile { 
+    // //     font-size: calc(1vw / ($sizeMobile - $layoutPaddingMobile * 2) * 100); // 100% == 1920px
+    // // }
+    &.seal {
+        overflow : hidden;
+        overscroll-behavior: contain;
+    }
+}
+
+body {
+    font-size: #{$fontsize * 0.1}rem; // 17px
+    letter-spacing: -#{$fontsize * $letterSpacingScale * 0.1}rem;
+    color: $colorBlackMain;
+    @include pad {
+        font-size: #{$fontsizePad * 0.1}rem; // 14px
+        letter-spacing: -#{$fontsizePad * $letterSpacingScale * 0.1}rem;
+    }
+    &.seal {
+        overflow : hidden;
+        overscroll-behavior: contain;
+    }
+}
+
+
+
+// input {
+//     font-family: $Miwon, $AritaBuri, sans-serif;
+//     font-size: #{$fontsize}px;
+//     letter-spacing: -#{$fontsize * 0.04}px;
+//     &::placeholder {
+//         font-family: $Miwon, $AritaBuri, sans-serif;
+//         font-size: #{$fontsize}px;
+//         letter-spacing: -#{$fontsize * 0.04}px;
+//     }
+// }
+
+input {
+    position: relative;
+    font-size: #{$fontsize * 0.1}rem; // 17px
+    letter-spacing: -#{$fontsize * $letterSpacingScale * 0.1}rem;
+
+    &:focus {
+        // 사파리 브라우저 대응 input 포커스일때 파란색 배경 제거
+        @supports (-webkit-touch-callout: none) {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+    &:-webkit-autofill {
+        // 사파리 브라우저 대응 input 포커스일때 파란색 배경 제거
+        background-color: transparent !important;
+        -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+        box-shadow: 0 0 0px 1000px white inset !important;
+    }
+
+    &[type='date'], &[type='time'], &.date:not([type='date']), &.time:not([type='time']) {
+        position: relative;
+        height: #{$fontsize + 2 + 10}px;
+        border: none;
+        &::-webkit-clear-button,
+        &::-webkit-inner-spin-button {
+            // 기본제공되는 달력 이모지 display 없애기
+            display: none;
+        }
+        &::-webkit-calendar-picker-indicator  {
+            // 캘린더 클릭 영역
+            cursor: pointer;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            color: transparent;
+        }
+        &:valid {
+            &::before {
+                display: none;
+            }
+        }
+    }
+    &[type='date'] {
+        // background: url('/images/user/icon_calendar_black.svg') no-repeat right 10px center / 35px auto; // 배경에 커스텀 아이콘을 넣어주자! x축은 오른쪽에서부터 10px 떨어지게 하고, y축은 가운데 정렬하고, width 35px에 height auto라는 크기를 부여한다.        
+    }
+    &[type='time'] {
+        // background: url('/images/user/icon_clock_black.svg') no-repeat right 10px center / 35px auto; // 배경에 커스텀 아이콘을 넣어주자! x축은 오른쪽에서부터 10px 떨어지게 하고, y축은 가운데 정렬하고, width 35px에 height auto라는 크기를 부여한다.
+    }
+}
+
+div:has(> input[type='date']), 
+label:has(> input[type='date']), 
+div:has(> input[type='time']),
+label:has(> input[type='time']) {
+    &::before {
+        // 글자 placeholder 표기
+        content: attr(data-placeholder);
+        position: absolute;
+        top: 50%;
+        right: 0px;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        font-family: $Pretendard, sans-serif;
+        color: $colorGray;
+        background-color: #fff;
+        box-sizing: border-box;
+    }
+}
+
+button {   
+    font-family: $fontFamilyMain, sans-serif;
+    font-size: #{$fontsize * 0.1}rem; // 17px
+    letter-spacing: -#{$fontsize * $letterSpacingScale * 0.1}rem;
+    // color: #000000;
+}
+
+select {
+    font-family: $fontFamilyMain, sans-serif;
+    font-size: #{$fontsize * 0.1}rem; // 17px
+    letter-spacing: -#{$fontsize * $letterSpacingScale * 0.1}rem;
+    // color: #000000;
+}
+/* tag */
+
+
+
+
+.wrap {
+
+    &-main {
+    }
+    &-sub {
+        overflow-x: hidden;
+        
+        .main {
+            // padding-bottom: 320px;
+        }
+        .logo {
+            margin: 0;
+            margin-bottom: 10px;
+            width: auto;
+        }
+    }
+}
+
+.layout {
+    position: relative;
+    // width: #{$sizeLayout}px;
+    width: 100%;
+    max-width: #{$sizeLayout * 0.1}rem;
+    max-width: layoutW('pc');
+    margin: 0 auto;
+    @include desktopMax {
+        // padding: 0 #{$layoutPadding}px;
+        width: layoutW('laptop');
+        max-width: unset;
+        margin: 0 #{$layoutPaddingLaptop * 0.1}rem;
+    }
+    @include pad {
+        width: layoutW('mobile');
+        margin: 0 #{$layoutPadding * 0.1}rem;
+    }
+    @include mobile {
+        width: layoutW('');
+        margin: 0 #{$layoutPaddingMobile * 0.1}rem;
+    }
+    // @include pad {
+    //     // padding: 0 20px;
+
+    // }
+
+    // &-outer {
+    //     width: #{$sizeMinLaptop}px;
+    //     // width: #{$sizeMinPad}px;
+    //     min-height: 100svh;
+    //     overflow: hidden;
+    //     @include laptopMin {
+    //         width: 100%;
+    //     }
+    // }
+    // &-inner {
+    //     position: relative;
+    //     width: 100%;
+    //     padding: 0 40px;
+    //     padding: 0 40rem;
+    //     // @include desktop {
+    //     //     padding: 0 20px;
+    //     //     padding: 0 20rem;
+    //     // }
+    //     // @include pad {
+    //     //     padding: 0 15px;
+    //     //     padding: 0 15rem;
+    //     // }
+    // }
+}
+
+.main {
+    // position: relative;
+    // background-color: #fff;
+    // min-height: calc(100vh - 450px);
+    // min-height: calc(var(--vh, 1vh) * 100);
+    // overflow-y: hidden;
+}
+
+
+// .logo {
+//     position: relative;
+//     display: block;
+//     // width: #{$logoTitW}px;
+//     width: #{$logoTitW}rem;
+//     // height: 30px;
+//     z-index: 99;
+//     margin-bottom: -4px;
+//     > .icon {
+//         width: 100%;
+//         // height: 100%;
+//         // background: url('/images/docent/common/logo-black.svg') no-repeat center;
+//         // background-size: contain;
+
+//         img {
+//             width: 100%;
+//         }
+//     }
+//     > .txt {
+//         font-size: 0px;
+//         color: #fff;
+//     }
+// }
+
+.bottom { 
+}
+
+
+.sect {
+    
+    // &-link {
+
+    //     .btn-wrap {
+    //         height: #{$heightBtn}px;
+    //         @include pad {
+    //             height: #{$heightBtnPad}px;
+    //         }
+    //     }
+    // }
+}
+
+
+.input {
+}
+
+.echart {
+}
+
+
+.link {
+
+}
+
+.sect {
+
+    // &-tit {
+    //     display: none;
+    //     // padding-top: 70px;
+    //     // padding-bottom: 60px;
+    //     &.active {
+    //         display: block;
+    //     }
+    // }
+}
+
+// tit 공통
+.tit {
+
+    // &-bottommenu {
+    //     font-weight: 700;
+    //     font-size: 40px;
+    //     letter-spacing: -2.4px;
+    // }
+}
+
+// [data-list-style-type='ko'] > li:nth-child(1)::marker { content: '가. '; }
+// [data-list-style-type='ko'] > li:nth-child(2)::marker { content: '나. '; }
+// [data-list-style-type='ko'] > li:nth-child(3)::marker { content: '다. '; }
+// [data-list-style-type='ko'] > li:nth-child(4)::marker { content: '라. '; }
+// [data-list-style-type='ko'] > li:nth-child(5)::marker { content: '마. '; }
+// [data-list-style-type='ko'] > li:nth-child(6)::marker { content: '바. '; }
+// [data-list-style-type='ko'] > li:nth-child(7)::marker { content: '사. '; }
+// [data-list-style-type='ko'] > li:nth-child(8)::marker { content: '아. '; }
+// [data-list-style-type='ko'] > li:nth-child(9)::marker { content: '자. '; }
+// [data-list-style-type='ko'] > li:nth-child(10)::marker { content: '차. '; }
+// [data-list-style-type='ko'] > li:nth-child(11)::marker { content: '카. '; }
+// [data-list-style-type='ko'] > li:nth-child(12)::marker { content: '타. '; }
+// [data-list-style-type='ko'] > li:nth-child(13)::marker { content: '파. '; }
+// [data-list-style-type='ko'] > li:nth-child(14)::marker { content: '하. '; }
+
+
+.info {
+
+    &-wrap {
+        // display: flex;
+        // align-items: flex-start;
+        // gap: 5px;
+
+        // .icon {
+        //     flex: 0 0 15px;
+        //     position: relative;
+        //     @include flex-all-center;
+        //     height: 15px;
+        //     aspect-ratio: 1/1;
+        //     margin-top: #{($fontsize - 15) * 0.5}px;
+
+        //     img {
+        //         width: 100%;
+        //     }
+        // }
+        // .txt {
+        //     font-size: #{$fontsize - 2}px;
+        //     letter-spacing: -#{($fontsize - 2) * 0.05}px;
+        // }
+    }
+}
+
+
+.size {
+
+    // @for $i from 1 through 30 {
+    //     &-#{30 + 30 * $i} {
+    //         max-width: #{30 + 30 * $i}px;
+    //     }
+    // }
+}
+
+.hidden {
+	display:none !important;
+}

@@ -1,0 +1,115 @@
+// 레이아웃 사이즈
+// $sizeLayout : 1280;
+// $sizeLayoutMax : 1920;
+// $sizeLayoutMin : 425;
+// $layoutPadding : 30;
+// $layoutPaddingMobile : 15;
+$sizeLayout : 1440;
+$sizeLayoutMax : 1920;
+$sizeLayoutMin : 425;
+$layoutPadding : 40;
+$layoutPaddingLaptop : 30;
+$layoutPaddingMobile : 15;
+// $sizeLayoutMax : 1920px;
+
+// 반응형 크기
+
+$sizeMobile: $sizeLayoutMin * 1.0;
+$sizeMinMobile: $sizeLayoutMin - 105;
+$sizeMaxMobile: $sizeLayoutMin + 105;
+
+$sizePad: 767;
+$sizeMinPad:  $sizePad - 168;
+$sizeMaxPad: $sizePad + 168;
+
+$sizeLaptop: $sizeLayout - 160 - 160;
+$sizeMinLaptop:  1024;
+$sizeMaxLaptop: $sizeLayout - 160;
+
+$sizeDesktop: $sizeLayout + 160;
+$sizeMinDesktop: $sizeLayout + 80;
+$sizeMaxDesktop: $sizeLayout + 320;
+
+
+// 폰트
+$fontsize: 18;
+$fontsizePad: 15; 
+$letterSpacingScale: 0.05;
+
+$fontsizeSub: 16;
+$fontsizeSubPad: 12; 
+$fontsizeTop: 50;
+$fontsizeTopPad: 24;
+
+
+$Pretendard: 'Pretendard';
+$GyeonggiBatang: 'GyeonggiBatang';
+$NanumMyeongjo: 'NanumMyeongjo';
+$fontFamilyMain: $Pretendard;
+
+
+// 주컬러
+$colorBlack: #262626;
+$colorMainBlack: $colorBlack;
+$colorBlackMain: $colorBlack;
+
+$colorGray: #9E9E9E;
+$colorGray2: rgba($colorBlackMain, 0.1);
+$colorGrayMain: $colorGray;
+$colorGrayLight: #F9F9F9;
+$colorGrayLightMain: $colorGrayLight;
+
+$colorOrange: #F58B00; 
+$colorOrangeMain: $colorOrange;
+$colorOrangeDark : #AB5103;
+$colorOrangeDarkMain : $colorOrangeDark;
+
+$colorTurquoise: #2ABDC2; 
+$colorTurquoiseMain: $colorTurquoise;
+
+$colorRed: #E5002B;
+$colorRedMain: $colorRed;
+
+$colorBlueDark: #004A9C; 
+$colorBlueDarkMain: $colorBlueDark;
+$colorblueLight: #E6E8EF; 
+$colorblueLightMain: $colorblueLight; 
+$colorblueLightDark: #7B859B; 
+$colorblueLightDarkMain: $colorblueLightDark;
+
+
+
+$colorMain: $colorTurquoiseMain;
+
+
+
+// main
+$borderRadius: 20;
+$logoW: 232;
+$logoWPad: 150;
+
+
+// 경로
+$path : '';
+
+
+// header
+$headerH: 100;
+$headerHPad: 50;
+
+
+// size
+
+$heightInput: 54;
+$heightInputPad: 40;
+$heightBtn: 60;
+$heightBtnPad: 46;
+
+
+// modal guide
+$modalguideW : 295;
+$modalguideH : 118;
+
+
+// logo tit size
+// $logoTitW : 244;

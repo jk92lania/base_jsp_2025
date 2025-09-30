@@ -1,0 +1,362 @@
+
+@use '../main' as *;
+
+
+/* scss 게시판 상세 */
+
+.detail {
+    
+    &-sect {
+        border-top: 1px solid #E5E5E5;
+        border-bottom: 1px solid #E5E5E5;
+        &:has(+ .detail-sect:not(.sect-link)) {
+            border-bottom: unset;
+        }
+        &.sect {
+            
+            &-navi {
+                border-top: unset;
+                border-bottom: unset;
+            }
+            &-detail {
+                border-top: 1px solid $colorBlackMain;
+                &[data-detail-type="topthumbnail"] {
+                    border-top: unset;
+                    &:has(.sect-top:last-of-type) {
+                        border-bottom: unset;
+                    }
+                    &:has(.sect-cont) {
+                        border-bottom: unset;
+                    }
+                    
+                    .sect-top {
+                        display: flex;
+                        gap: #{40}px;
+                        border-top: unset;
+                        @include pad {
+                            flex-direction: column;
+                            gap: #{30}px;
+                        }
+                    }
+                    .sect-cont {
+                        border-top: 1px solid $colorBlackMain;
+
+                        &-tit {
+                            position: relative;
+                            font-weight: 600;
+                            font-size: #{30}px;
+                            padding-top: #{64}px;
+                            padding-bottom: #{16}px;
+                            @include pad {
+                                font-size: #{24}px;
+                            }
+                        }
+                    }
+                    .thumbnail {
+                        position: relative;
+                        width: 100%;
+                        max-width: 510px;
+                        @include laptop {
+                            max-width: calc(40% - #{40}px);
+                        }
+                        @include pad {
+                            max-width: unset;
+                        }
+
+                        .img-wrap {
+                            width: 100%;
+                            border-radius: 15px;
+                            overflow: hidden;
+
+                            img {
+                                width: 100%;
+                                height: 100%;
+                            }
+                        }
+                    }
+                    .board {
+                        &[data-type=list][data-list-type=lefthead] {
+
+                            dt.board-col {
+                                flex-basis: 100px;
+                                @include laptop {
+                                    flex: unset;
+                                    padding-left: 0;
+                                }
+                            }
+                            .board {
+    
+                                &-card {
+                                    padding: 20px;
+                                    &:last-of-type {
+                                        border-bottom: unset;
+                                    }
+                                }
+                                &-col {
+                                    @include pad {
+                                        width: 100%;
+                                    }
+                                    &::before {
+                                        display: none;
+                                    }
+        
+                                    &s {
+                                        align-items: flex-start;
+                                        @include pad {
+                                            flex-direction: column;
+                                        }
+                                    }
+                                }
+                            }
+                            .attachment-wrap {
+                                border-radius: 5px;
+                                background-color: #F4F4F4;
+                            }
+                        }
+
+                        &-wrap {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+            &-top {
+                border-bottom: unset;
+            }
+            &-link {
+                border-top: unset;
+                border-bottom: unset;
+                @include pad {
+                    font-size: #{$fontsizePad}px;
+                }
+            }
+            &-tit {
+                &:has(+ .sect-detail) {
+                    border-top: unset;
+
+                    .detail-plate:has(.tit) {
+                        border-bottom: unset;
+                    }
+                }
+                &:has(+ .sect-detail) {
+                    .detail-plate:has(.tit) {
+                        padding: 0;
+                        padding-bottom: #{40}px;
+                    }
+                }
+        
+                .tit {
+                    font-weight: 700;
+                    font-size: #{40}px;
+                    letter-spacing: -#{40 * 0.07}px;
+                    color: #000;
+                    @include pad {
+                        font-size: #{28}px;
+                        letter-spacing: -#{40 * 0.05}px;
+                    }
+                }
+            }
+            &-info {
+                display: flex;
+                flex-wrap: wrap;
+                border-top: unset;
+                border-bottom: unset;
+        
+                .tit {
+                    font-weight: 700;
+                    font-size: #{40}px;
+                    letter-spacing: -#{40 * 0.07}px;
+                    color: #000;
+                    @include pad {
+                        font-size: #{28}px;
+                        letter-spacing: -#{40 * 0.05}px;
+                    }
+                }
+            }
+            &-cont {
+                width: 100%;
+        
+                .cont {
+                    max-width: 100%;
+                    line-height: 1.2;
+                    
+                    * {
+                        max-width: 100%;
+                    }
+                }
+            }
+            &-navi {
+                display: flex;
+                flex-direction: column;
+        
+                .detail {
+        
+                    &-plate {
+                        padding: #{20}px #{40}px #{21}px #{40}px;
+                        @include pad {
+                            padding: #{15}px;
+                        }
+                    }
+                }
+                .btn-navi-line {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: #{60}px;
+        
+                    .cate {
+                        display: flex;
+                        align-items: center;
+                        gap: #{13}px;
+                        color: #9D9EA2;
+                        @include pad {
+                            font-size: #{$fontsize - 3}px;
+                        }
+        
+                        .img-wrap {
+                            position: relative;
+                            display: flex;
+                            width: #{9}px;
+                        }
+                        img {
+                            width: 100%;
+                        }
+                    }
+                    .tit {
+                        @include pad {
+                            font-size: #{$fontsize - 3}px;
+                        }
+                        &.empty {
+                            pointer-events: none;
+                            color: #9D9EA2;
+                        }
+                    }
+                }
+            }
+        
+        }
+        
+    }
+    &-plate {
+        display: flex;
+        gap: #{40 + 1}px;
+        padding: #{20}px #{40}px #{21}px #{40}px;
+        @include pad {
+            padding: #{15}px;
+        }
+        &:has(.tit) {
+            flex: 0 0 100%;
+            padding: #{40}px;
+            border-bottom: 1px solid #E5E5E5;
+            @include pad {
+                padding: #{15}px;
+            }
+        }
+        &:has(.cont) {
+            padding: #{40}px;
+            @include pad {
+                padding: #{15}px;
+            }
+        }
+        
+        .detail-box {
+            position: relative;
+            &:has(+ .detail-box) {
+                &::before {
+                    content: '';
+                    position: absolute;
+                    right: -#{40 * 0.5}px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    display: block;
+                    width: 1px;
+                    height: 100%;
+                    max-height: calc(100% - 1px * 2);
+                    background-color: #DEE1E3;
+                }
+            }
+        }
+    }
+    &-box {
+    }
+    &-list {
+        display: flex;
+        gap: #{15}px;
+
+        dt {
+            color: #666;
+            @include pad {
+                font-size: #{$fontsize - 3}px;
+                letter-spacing: -#{($fontsize - 3) * 0.05}px;
+            }
+        }
+        dd {
+            font-size: #{$fontsize - 1}px;
+            letter-spacing: -#{($fontsize - 1) * 0.05}px;
+            @include pad {
+                font-size: #{$fontsize - 3 - 1}px;
+                letter-spacing: -#{($fontsize - 3 - 1) * 0.05}px;
+            }
+        }
+    }
+}
+
+
+.detail-sect {
+}
+
+
+
+
+.attachment {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    &-wrap {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 36px;
+        width: 100%;
+        padding: #{30}px;
+        border-radius: #{10}px;
+        background-color: #F4F4F4;
+        @include pad {
+            flex-direction: column;
+            gap: #{10}px;
+            padding: #{15}px;
+        }
+        &:not(:has(.attachment-files > *)) {
+            background-color: transparent;
+            padding: 0;
+        }
+    }
+    &-cont {
+    }
+    &-file {
+
+        &s {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        &-name {
+            letter-spacing: 0;
+            color: $colorBlackMain;
+            line-height: 1;
+            @include pad {
+                font-size: #{$fontsize - 3}px;
+            }
+        }
+    }
+    &-tit {
+        font-weight: 500;
+        color: $colorBlackMain;
+        @include pad {
+            font-size: #{$fontsize - 3}px;
+        }
+    }
+}
+
+
+/* scss 게시판 상세 */

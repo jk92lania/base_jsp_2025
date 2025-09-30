@@ -1,0 +1,139 @@
+
+// 사이트 전반에 걸쳐서 재사용되는 스타일
+
+// @use '../helpers' as *;
+
+@use '../abstracts/' as *;
+
+
+/* 
+	[z-index]
+
+	header : 10
+	hamburger 버튼 : 1001
+	popup : 2000
+	submenu : 10
+	sub_top_menu_wrap : 2
+*/
+
+/* 
+	max1590 // desktop
+    max1480 // desktopMin(layout+80)
+    max1350 // laptopMax
+	max1024 // laptop
+	max767 // pad
+	max500 // mobileMax
+	max425 // mobile
+	max350  // mobileMin
+*/
+
+/* 
+	layout1400
+*/
+
+/* 
+    기타 값 고정값은 scss > abstracts > variable 참고
+*/
+
+
+// 레이아웃 공통
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a,
+input,
+textarea,
+button,
+select {
+    cursor: pointer;
+    font-family: $fontFamilyMain, sans-serif;
+}
+
+a {
+    color: #{$colorBlackMain};
+    text-decoration: none;
+}
+
+img {
+    border: 0;
+    vertical-align: middle;
+}
+
+fieldset,
+hr {
+    border: none;
+}
+
+ul, ol, li {
+    list-style: none;
+}
+
+address,
+em {
+    font-style: normal;
+}
+
+img,
+video,
+canvas {
+    height: auto;
+}
+
+legend {
+    display: none;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="tel"],
+input[type="search"] {
+    @include input-clear-style();
+    // font-family: $fontFamilyMain, sans-serif;
+    // outline-style: none;
+
+    &::placeholder {
+        // @include input_basic_style($font_color : #fff);
+        color: rgba($colorBlackMain, 0.8);
+    }
+}
+
+input[type="search"] {
+    &::-webkit-search-decoration,
+    &::-webkit-search-results-decoration,
+    &::-webkit-search-results-button,
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+
+}
+
+
+button,
+input[type="submit"],
+input[type="button"] {
+    @include input-clear-style();
+    // cursor: pointer;
+}
+
+textarea{
+    resize: none;
+    outline: none;
+    @include input-clear-style();
+}
+
+select{
+    appearance: none;
+}
+
+table{
+    // table-layout:fixed;
+    // border-collapse:collapse;
+    // border-spacing:0;
+    // width:100%;
+}
+// //레이아웃 공통
+

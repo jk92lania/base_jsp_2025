@@ -1,0 +1,68 @@
+
+@use '../main' as *;
+
+
+/* scss 탭 */
+
+$gapTab: 10;
+$gapTabPad: 5;
+
+.tab {
+    position: relative;
+    @include flex-all-center;
+    width: 100%;
+    height: 100%;
+    font-weight: 500;
+    font-size: #{$fontsize + 2}px;
+    color: rgba($colorBlackMain, 0.514);
+    color: #444;
+    @include pad {
+        font-size: #{$fontsizePad + 1}px;
+    }
+
+    &-container {
+        position: relative;
+        @include flex-all-center;
+        gap: #{$gapTab}px;
+        @include pad {
+            justify-content: flex-start;
+            gap: #{$gapTabPad}px;
+            flex-wrap: wrap;
+        }
+    }
+    &-wrap {
+        @include flex-all-center;
+        border: 1px solid #DDDDDD;
+        &.round {
+            min-width: 180px;
+            height: #{$heightBtn}px;
+            border-radius: 800px;
+            @include pad {
+                flex: 0 0 calc((100% - #{$gapTabPad}px * (2 - 1)) * 0.5);
+                min-width: unset;
+                height: #{$heightBtnPad}px;
+                border-radius: 7px;
+            }
+        }
+        &.active {
+            box-shadow: 10px 15px 30px #00155E4D;
+            background-color: #00155E;
+            
+            .tab {
+                color: #fff;
+            }
+        }
+    }
+}
+
+
+.sect-tab {
+    &:has(+ *) {
+        padding-bottom: #{80}px;
+        @include pad {
+            padding-bottom: #{40}px;
+        }
+    }
+}
+
+/* scss 탭 */

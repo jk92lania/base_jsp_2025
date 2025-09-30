@@ -1,0 +1,182 @@
+@charset "UTF-8";
+
+
+// @font-face {
+//     font-family: 'Miwon';
+//     src: url('/fonts/docent/미원Miwon.otf') format('opentype');
+//     font-weight: 500;
+//     font-style: normal;
+// }
+
+
+// @font-face {
+//     font-family: 'Arita-buri';
+//     src: url('/fonts/docent/Arita-buriL.ttf') format('truetype');
+//     font-weight: 300;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'Arita-buri';
+//     src: url('/fonts/docent/Arita-buriM.otf') format('opentype');
+//     font-weight: 500;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'Arita-buri';
+//     src: url('/fonts/docent/Arita-buriSB.otf') format('opentype');
+//     font-weight: 600;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'Arita-buri';
+//     src: url('/fonts/docent/Arita-buriB.otf') format('opentype');
+//     font-weight: 700;
+//     font-style: normal;
+// }
+
+
+
+
+
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-ExtraLight.otf') format('opentype');
+//     font-weight: 200;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-Light.otf') format('opentype');
+//     font-weight: 300;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-Regular.otf') format('opentype');
+//     font-weight: normal;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-Medium.otf') format('opentype');
+//     font-weight: 500;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-SemiBold.otf') format('opentype');
+//     font-weight: 600;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-Bold.otf') format('opentype');
+//     font-weight: 700;
+//     font-style: normal;
+// }
+// @font-face {
+//     font-family: 'NotoSerifKR';
+//     src: url($path + '/fonts/user/NotoSerifKR-Black.otf') format('opentype');
+//     font-weight: 700;
+//     font-style: normal;
+// }
+
+
+
+@font-face {
+    font-family: 'GyeonggiBatang';
+    src: url('/sample_busan_churchhome/assets/font/Batang_Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+
+
+@font-face {
+    font-family: 'GyeonggiBatang';
+    src: url('/sample_busan_churchhome/assets/font/Batang_Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+
+
+
+
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-Thin.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-ExtraLight.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-Light.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-Regular.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-Medium.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-SemiBold.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/sample_busan_churchhome/assets/font/Pretendard-Bold.woff') format('woff'),
+    url('/sample_busan_churchhome/assets/font/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+
+
+
+
+@font-face {
+    font-family: 'NanumMyeongjo';
+    src: url('/sample_busan_churchhome/assets/font/NanumMyeongjo.otf') format('otf');
+    font-weight: 400;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}
+
+
+@font-face {
+    font-family: 'NanumMyeongjo';
+    src: url('/sample_busan_churchhome/assets/font/NanumMyeongjoExtraBold.otf') format('otf');
+    font-weight: 800;
+    font-style: normal;
+    // unicode-range: U+AC00-D7A3;
+}

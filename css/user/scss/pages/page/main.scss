@@ -1,0 +1,629 @@
+
+@use '../../abstracts/index' as *;
+
+@use '../../components/tag' as tag;
+// @use '../../layout/header';
+// @use '../../layout/nav';
+@use '../../layout/calendar';
+// @use '../../layout/footer';
+
+/* scss 수정 */
+$gapBox: 8;
+$bottomMaxCount: 5;
+
+body {
+    background: linear-gradient(180deg, #fff, #F5F7FC, #F5F7FC, #fff);
+}
+
+
+.wrap-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(auto, #{$sizeLayout}px) minmax(0, 1fr);
+    grid-template-areas: 
+    "left center right"
+    ;
+    @include desktopMax {
+        grid-template-columns: #{$layoutPaddingLaptop}px minmax(0, 1fr) #{$layoutPaddingLaptop}px;
+    }
+    @include pad {
+        grid-template-columns: #{$layoutPadding}px minmax(auto, 100%) #{$layoutPadding}px;
+    }
+    @include mobile {
+        grid-template-columns: #{$layoutPaddingMobile}px minmax(auto, 100%) #{$layoutPaddingMobile}px;
+    }
+}
+
+.layout-main {
+    grid-area: center;
+    display: grid;
+    gap: 0 #{$layoutPadding * 0.1}rem;
+    grid-template-columns: minmax(970px, calc(100% / #{$sizeLayout} * 970)) minmax(400px, calc(100% / #{$sizeLayout} * 400));
+    grid-template-rows: auto;
+    padding-bottom: #{$layoutPaddingLaptop * 2 + 10}px;
+    @include desktopMax {
+        grid-template-columns: minmax(0, 1fr) 400px;
+    }
+    @include laptop {
+        grid-template-columns: 970fr 400fr;
+        padding-bottom: #{$layoutPadding * 2 + 10}px;
+    }
+    @include pad {
+        gap: 0 #{$layoutPaddingMobile * 0.1}rem;
+        padding-bottom: #{$layoutPaddingMobile * 2 + 10}px;
+    }
+}
+
+
+.swiper {
+
+    &-visual {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 5px 10px 15px #00000029;
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #00000000, #00000080);
+            z-index: 10;
+        }
+        
+        &-wrap {
+            position: relative;
+            grid-column: span 1;
+            // grid-row: 1 / 2;
+            height: #{530 * 0.1}rem;
+            @include laptop {
+                grid-column: 1 / 3;
+                height: auto;
+            }
+        }
+        &-controller {
+            position: absolute;
+            left: #{$layoutPaddingLaptop * 0.1}rem;
+            bottom: #{$layoutPaddingLaptop * 0.1}rem;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: #{$layoutPaddingMobile}px;
+            z-index: 20;
+            @include pad {
+                left: #{$layoutPadding * 0.1}rem;
+                bottom: #{$layoutPadding * 0.1}rem;
+                gap: #{$layoutPaddingMobile - 3}px;
+            }
+            @include pad {
+                left: #{$layoutPaddingMobile * 0.1}rem;
+                bottom: #{($layoutPaddingMobile - 5) * 0.1}rem;
+                gap: #{$layoutPaddingMobile - 5}px;
+            }
+        }
+        &-pagination {
+            @include flex-all-center;
+            gap: 15px;
+            font-size: #{$fontsize - 2}px;
+            letter-spacing: #{($fontsize - 2) * 0.02}px;
+            color: #fff;
+            &.swiper-pagination-custom {
+                position: relative;
+                left: unset;
+                right: unset;
+                top: unset;
+                bottom: unset;
+                width: auto;
+            }
+
+
+            > li {
+                @include flex-all-center;
+                gap: 10px;
+            }
+            .active {
+
+                .progressbar-wrap {
+                    width: 85px;
+                    display: flex;
+                }
+            }
+            .progressbar {
+                width: 100%;
+                height: 2px;
+                @include input-clear-style;
+                &::-webkit-progress-bar {
+                    border-radius: 1px;
+                    height: 100%;
+                    background-color: rgba(#fff, 0.3);
+                }
+                &::-webkit-progress-value {
+                    border-radius: 1px;
+                    height: 100%;
+                    background-color: #fff;
+                }
+                
+                &-wrap {
+                    @include flex-all-center;
+                    display: none;
+                    width: 0px;
+                    overflow: hidden;
+                    transition: width .3s
+                }
+            }
+        }
+        &-btns {
+            @include flex-all-center;
+
+            .btn {
+                width: 100%;
+                height: 100%;
+
+                &-wrap {
+                    width: 25px;
+                    height: 25px;
+                    aspect-ratio: 1 / 1;
+                }
+            }
+        }
+    }
+    &-slide {
+        @include flex-all-center;
+        width: 100%;
+        height: 100%;
+        // background-color: $colorblueLightDarkMain;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: #{$gapBox * 2}px;
+
+    &-custom {
+        // &:nth-child(n + 3) {
+        //     display: none;
+        // }
+        @include desktop {
+            min-width: calc((100% - #{60 * (2 - 1)}px) / 2);
+        }
+        
+        $customStyle-data: (
+            calendar: auto, 
+            misa: auto, 
+            board: auto,
+            link: #{200}px,
+            );
+        @each $style, $styleH in $customStyle-data {
+            &[data-custom-style="#{$style}"] {
+                height: $styleH;
+            }
+        }
+
+        &:not([data-custom-style="link"]) {
+            &:nth-child(n + 3) {
+                display: none;
+            }
+        }
+        &[data-custom-style="calendar"] {
+            .content {
+                padding: #{$layoutPadding - 8}px #{$layoutPadding}px #{$layoutPadding - 6}px;
+                @include pad {
+                    padding: #{$layoutPadding - 0}px #{$layoutPadding}px #{$layoutPadding + 2}px;
+                }
+                @include mobile {
+                    padding: #{$layoutPaddingMobile + 8}px #{$layoutPaddingMobile}px #{$layoutPaddingMobile + 6}px;
+                }
+                
+                &-wrap {
+                    border-radius: 20px;
+                    background-color: #fff;
+                    overflow: hidden;
+                    box-shadow: 0px 0px 15px #004A9C0D;
+                }
+                &-tit {
+                    font-size: #{$fontsize + 1}px;
+                    letter-spacing: 0;
+                }
+                &-top {
+                    padding: 0 #{1.5}rem;
+                }
+            }
+        }
+        &[data-custom-style="misa"] {
+            // border-radius: #{$borderRadius}px;
+
+            .content {
+                @include laptop {
+                    height: 100%;
+                }
+
+                &-top {
+                }
+                &-wrap {
+                    // padding: #{$layoutPadding + 5}px #{$layoutPadding}px;
+                    @include laptop {
+                        height: 100%;
+                    }
+                }
+                &-cont {
+                    border-radius: #{$borderRadius}px;
+                    background-color: #fff;
+                    box-shadow: 0 0 15px rgba($colorBlueDarkMain, 0.051);
+                    padding: #{$fontsize}px;
+                    @include laptop {
+                        height: 100%;
+                    }
+                }
+                &-li {
+
+                    .tit {
+                        // padding: #{$gapBox * 0.5}px;
+                    }
+                }
+                &-list {
+                    width: 100%;
+                }
+                &-line {
+                    padding: #{$gapBox - 2}px 0px;
+                }
+            }
+            .tag {
+                font-family: $GyeonggiBatang, sans-serif;
+            }
+        }
+        &[data-custom-style="board"] {
+            
+            .content {
+                
+                &-cont {
+                    display: flex;
+                    flex-direction: column;
+                    gap: #{$gapBox}px;
+                }
+                &-box {
+                    border-radius: #{$borderRadius}px;
+                    background-color: #fff;
+                    padding: #{$fontsize}px;
+                    
+                    .type {
+                        flex: 0 0 auto;
+                    }
+                    .tit {
+                        flex: 1;
+                        @include line-skip(1);
+                    }
+                    .day {
+                        flex: 0 0 auto;
+                        font-weight: 100;
+                        font-size: #{$fontsizePad}px;
+                        letter-spacing: -#{$fontsizePad * $letterSpacingScale}px;
+                        color: $colorGrayMain;
+                    }
+                }
+            }
+        }
+        &[data-custom-style="link"] {
+            border-radius: #{$borderRadius}px;
+            border: 1px solid #EEF1F9;
+            background-color: #FFFFFF;
+            transition: box-shadow .3s;
+            &:hover {
+                // border: 1px solid darken($color: #EEF1F9, $amount: 10);
+                box-shadow: 10px 10px 15px rgba($colorBlueDarkMain, 0.051);
+            }
+            &.content-map {
+
+            .content-icon {
+                    border-radius: 8px;
+                    box-shadow: 3px 3px 2px #0000000D;
+                    overflow: hidden;
+                }
+            }
+            
+            .content {
+                
+                &-wrap {
+                    padding: #{$layoutPadding}px;
+                    @include mobile {
+                        padding: #{$layoutPaddingMobile}px;
+                    }
+                }
+                &-top {
+                    padding: 0;
+                }
+            }
+        }
+
+        + .content-custom {
+            padding-top: #{$layoutPadding}px;
+            @include laptop {
+                padding: 0;
+            }
+        }
+        
+        &-container {
+            grid-column: span 1 / -1;
+            @include laptop {
+                grid-column: 1 / 3;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: #{$layoutPadding}px;
+                padding-top: 60px;
+            }
+            @include pad {
+                grid-template-columns: 1fr;
+                gap: #{$layoutPaddingLaptop}px;
+                padding-top: #{$layoutPaddingLaptop}px;
+            }
+            @include mobile {
+                gap: #{$layoutPaddingMobile + 5}px;
+                padding-top: #{$layoutPaddingMobile + 5}px;
+            }
+            // grid-row: 1 / 3;
+        }
+        &-plate {
+            display: flex;
+            flex-wrap: wrap;
+            gap: #{$layoutPadding}px;
+            width: 100%;
+            @include pad {
+                gap: #{$layoutPaddingMobile}px;
+            }
+            &[data-pos="bottom"] {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+                // height: #{$layoutPadding * 2 + 200}px;
+                padding-top: #{$layoutPadding * 2}px;
+                @include pad {
+                    padding-top: #{$layoutPadding}px;
+                }
+                @include mobile {
+                    padding-top: #{$layoutPaddingMobile + 5}px;
+                }
+                
+                @for $i from 1 through 5 {
+                    &:has(> .content-custom:last-child:nth-child(#{$i})) {
+                        > .content-custom {
+                            width: 100%;
+                        }
+                        
+                    }
+                }
+            }
+            
+            @for $i from 1 through 5 {
+                &:has(> .content-custom:last-child:nth-child(#{$i})) {
+                    
+                    > .content-custom {
+                        width: calc((100% - #{$layoutPadding * ($i - 1)}px) / #{$i});
+                    }
+                    
+                }
+            }
+
+            .content-custom {
+                max-width: #{($sizeLayout - $layoutPadding * ($bottomMaxCount - 1)) / $bottomMaxCount}px;
+                @include desktopMax {
+                    max-width: 100%;
+                }
+
+                 + .content-custom {
+                    padding: unset;
+                 }
+                .content {
+                    height: 100%;
+
+                    &-wrap {
+                        height: 100%;
+                    }
+                    &-top {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    &-tit {
+                        word-break: keep-all;
+                    }
+                    &-sub-tit {
+                        font-size: #{$fontsize - 2}px;
+                        letter-spacing: #{($fontsize - 2) * 0.02}px;
+                        color: $colorblueLightDark;
+                        word-break: keep-all;
+                        margin-top: 10px;
+                        @include pad {
+                            font-size: #{$fontsizePad - 2}px;
+                            letter-spacing: #{($fontsizePad - 2) * 0.02}px;
+                        }
+                    }
+                    &-cont {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: flex-end;
+                        margin-top: auto;
+                        @include pad {
+                            align-items: flex-start;
+                            flex-direction: column;
+                            height: 100%;
+                            margin-top: unset;
+                        }
+                    }
+                    &-link {
+                        @include flex-all-center;
+                        gap: 6px;
+                        font-size: #{$fontsize - 2}px;
+                        letter-spacing: #{($fontsize - 2) * 0.02}px;
+                        color: #000;
+                    }
+                    &-icons {
+                        @include flex-all-center;
+                        gap: 10px;
+                        @include pad {
+                            margin-top: auto;
+                            margin-left: auto;
+                        }
+                        
+                        &:first-child:last-child {
+                            margin-left: auto;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+    &-tit {
+        font-family: $GyeonggiBatang, $Pretendard, sans-serif;
+        font-weight: bold;
+        font-size: #{$fontsize + 3}px;
+        letter-spacing: 0;
+        @include pad {
+            font-size: #{$fontsizePad + 3}px;
+        }
+    }
+    &-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 #{($layoutPadding - 5) * 0.1}rem;
+
+        .btn-more .icon {
+            width: 17px;
+            height: 17px;
+            aspect-ratio: 1 / 1;
+
+            img {
+                width: 100%;
+            }
+        }
+    }
+    &-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: #{$gapBox}px;
+    }
+    &-li {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: #{$layoutPaddingMobile}px;
+        @include pad {
+            gap: #{$layoutPaddingMobile - 5}px;
+        }
+        &:not(:first-child) {
+            padding-top: #{$gapBox * 0.5}px;
+        }
+        &:not(:first-child:last-child) {
+            
+            .content-line::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: #{-$gapBox * 0.5}px;
+                display: block;
+                width: 100%;
+                height: 1px;
+                background-color: $colorblueLightMain;
+            }
+        }
+
+        .top {
+            flex: 0 0 auto;
+        }
+        .cont {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: #{$gapBox + 1}px;
+        }
+
+        &st {
+            display: flex;
+            flex-direction: column;
+            gap: #{$gapBox * 0.5 + 1}px;
+        }
+        &ne {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            &:not(:first-child:last-child) {
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    bottom: #{-$gapBox * 0.5 + 1}px;
+                    display: block;
+                    width: 100%;
+                    height: 1px;
+                    background-color: $colorblueLightMain;
+                }
+                &:last-child::before {
+                    display: none;
+                }
+            }
+
+            .days {
+                font-weight: 500;
+                font-size: #{$fontsize - 2}px;
+                letter-spacing: #{($fontsize - 2) * $letterSpacingScale}px;
+                // line-height: #{$fontsize + 1}px;
+            }
+            .times {
+                font-weight: 400;
+                font-size: #{$fontsize - 2}px;
+                letter-spacing: #{($fontsize - 2) * $letterSpacingScale}px;
+                // line-height: #{$fontsize + 1}px;
+            }
+        }
+    }
+}
+
+.side {
+    @include desktopMax {
+        display: none;
+    }
+
+    .btn {
+        @include flex-all-center;
+        flex-direction: column;
+        gap: 1rem;
+        padding: #{($layoutPaddingMobile + 2) * 0.1}rem 0 #{($layoutPaddingMobile + 3) * 0.1}rem;
+    
+        &s {
+            position: sticky;
+            top: #{200 * 0.1}rem;
+            display: flex;
+            flex-direction: column;
+    
+            &-wrap {
+                position: fixed;
+                right: calc((100% - #{$sizeLayout}px) / 2 - 35px);
+                transform: translateX(100%);
+                top: 0;
+                display: block;
+                width: 80px;
+                height: 100dvh;
+            }
+        }
+        &-wrap {
+            &:not(:first-child) {
+                border-top: 1px solid #A5AEC5;
+            }
+        }
+    }
+}
+
+
+/* scss 수정 */

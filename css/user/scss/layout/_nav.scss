@@ -1,0 +1,24 @@
+
+@use '../abstracts/index' as *;
+
+
+/* nav 공통 */
+
+.menu {
+    position: relative;
+    
+    &-wrap {
+        position: relative;
+        
+    }
+    &-li {
+
+        &st {
+            position: relative;
+            display: flex;
+        }
+    }
+}
+
+
+/* //nav 공통 */

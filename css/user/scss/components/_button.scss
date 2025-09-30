@@ -1,0 +1,69 @@
+
+@use '../abstracts/' as *;
+
+
+/* scss 버튼 */
+.btn {
+    cursor: pointer;
+    font-family: $Pretendard, sans-serif;
+    
+    &-wrap {
+        cursor: pointer;
+        // height: #{$heightInput}px;
+        // @include pad {
+        //     height: #{$heightInputPad}px;
+        // }
+
+        .btn {
+            @include flex-all-center;
+            width: 100%;
+            height: 100%;
+        }
+    }
+    // &-rounding {
+    //     border-radius: 5px;
+    //     border: 1px solid #DDDDDD;
+    //     // padding: #{20}px #{45}px #{21}px;
+    //     &:not(:has(.btn)) {
+    //         padding: #{0}px #{45}px;
+    //     }
+        
+    //     .btn {
+    //         padding: #{0}px #{45}px;
+    //     }
+    // }
+    // &-bg-black {
+    //     border: 1px solid $colorBlackMain;
+    //     background-color: $colorBlackMain;
+    //     font-weight: 500;
+    //     color: #fff;
+    // }
+    // &-bg-darkblue {
+    //     border: 1px solid $colorDarkblueMain;
+    //     background-color: $colorDarkblueMain;
+    //     font-weight: 500;
+    //     color: #fff;
+        
+    //     .btn {
+
+    //         .txt {
+    //             color: #fff;
+    //         }
+    //     }
+    // }
+    // &-bg-white {
+    //     font-weight: 500;
+    //     color: $colorBlackMain;
+    // }
+    // &-black {
+    //     border: 1px solid $colorBlackMain;
+    //     background-color: #fff;
+    //     font-weight: 500;
+    //     color: $colorBlackMain;
+    // }
+
+}
+
+
+
+/* scss 버튼 */

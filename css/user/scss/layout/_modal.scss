@@ -1,0 +1,272 @@
+@use '../abstracts/index' as *;
+
+/* scss 모달 공통 */
+.modal {
+    position: relative;
+    // background: #fff;
+    background: transparent;
+    // custom
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    pointer-events: all;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 99;
+    &.close {
+        opacity: 0;
+    }
+
+    .btn-wrap:has(.btn-close) {
+        position: absolute;
+        right: 0;
+        bottom: #{-40}px;
+        @include flex-all-center;
+        border-radius: 50%;
+        width: #{78}px;
+        aspect-ratio: 1 / 1;
+        z-index: 99;
+        @include pad {
+            width: #{40}px;
+            right: 27px;
+            bottom: #{5}px;
+            bottom: -#{3 + 4}px;
+            background-color: transparent;
+        }
+        @include padMinH {
+            width: #{50}px;
+        }
+    }
+    .btn-close {
+        // position: absolute;
+        // right: 0;
+        // bottom: #{-40}px;
+        // @include flex-all-center;
+        // border-radius: 50%;
+        // width: #{78}px;
+        // aspect-ratio: 1 / 1;
+        // z-index: 99;
+        // @include pad {
+        //     width: #{40}px;
+        //     right: 27px;
+        //     bottom: #{5}px;
+        //     bottom: -#{3 + 4}px;
+        //     background-color: transparent;
+        // }
+        // @include padMinH {
+        //     width: #{50}px;
+        // }
+        position: relative;
+        width: 100%;
+        height: 100%;
+        
+        .icon {
+            width: #{28}px;
+            aspect-ratio: 1 / 1;
+            @include pad {
+                // width: #{20}px;
+                width: #{24}px;
+                width: #{18}px;
+            }
+            @include padMinH {
+                // width: #{20}px;
+                width: #{24}px;
+                width: #{18}px;
+            }
+
+            img {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+            }
+        }
+        .txt {
+            display: none;
+        }
+    }
+    .layout {
+        flex-direction: column;  
+        // height: 100%;  
+        // padding-top: #{$headerH - 30}px;
+        padding-bottom: #{30}px;
+    }
+
+    &-wrap {
+        // grid-column: #{1 + 1} / #{-1 - 1};
+        // grid-row: 3 / 4;
+        position: fixed;
+        left: 0;
+        top: 0;
+        display: flex;
+        align-items: flex-end;
+        width: 100%;
+        height: 100%;
+        z-index: 1010;
+        transition: all .3s;
+        // pointer-events: none;
+        overflow: hidden;
+        @include laptop {
+            overflow: auto;
+        }
+        &::before {
+            // 뒷배경은 opacity, modal창은 위아래좌우 이동식
+            content: '';
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background-color: #000000B3;
+            transition: all .3s;
+            pointer-events: none;
+        }
+        &.move-to {
+
+            &-up {
+                left: 0;
+                top: calc(var(--vh, 1vh) * 100);
+                &.active {
+                    top: 0;
+                }
+            }
+            &-right {
+                left: -110dvw;
+                top: 0;
+                opacity: 0;
+                &.active {
+                    left: 0;
+                    opacity: 1;
+                }
+            }
+        }
+        &.active {
+            // top: 0;
+            &::before {
+                opacity: 1;
+            }
+        }        
+    }
+    &-top {
+        // flex: 0 0 80px;
+        position: relative;
+        // width: 100%;
+        z-index: 99;
+        // display: flex;
+        // flex-direction: column;
+        
+        .tit {
+            // font-family: $YeongdeokSC, $GmarketSans, sans-serif;
+            // font-weight: 400;
+            // font-size: #{60}px;
+            // letter-spacing: -#{60 * 0.04}px;
+            // color: $colorWhiteMain;
+            // padding-bottom: #{40}px;
+            // @include pad {
+            //     font-size: #{40}px;
+            //     letter-spacing: -#{40 * 0.04}px;
+            //     padding-bottom: #{0}px;
+            // }
+            // @include padMinH {
+            //     font-size: #{40}px;
+            //     letter-spacing: -#{40 * 0.04}px;
+            //     padding-bottom: #{0}px;
+            // }
+        }
+    }
+    &-controller {
+        position: relative;
+        @include pad {
+            margin-bottom: 10px;
+        }
+    }
+    &-main {
+        flex: 1;
+        width: 100%;
+        height: 0;
+        position: relative;
+        // max-height: calc(var(--vh, 1vh) * 100 / 1080 * (1080 - 240));
+    }
+    &-bottom {
+        position: relative;
+    }
+    &-layout {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        max-width: #{$sizeLayout}px;
+        overflow-y: auto;
+        @include scroll-hidden;
+        @include desktopMax {
+            max-width: 100%;
+        }
+    }
+    &-tab {
+        @include flex-all-center;
+        height: #{60}px;
+        // padding: 0 #{30}px;
+        padding: #{4}px #{30}px 0;
+        font-size: #{20}px;
+        line-height: 1;
+        word-break: keep-all;
+        @include laptop {
+            height: #{48}px;
+            padding: 0 #{14}px;
+            font-size: #{18}px;
+        }
+        @include pad {
+            height: #{40}px;
+            padding: 0 #{22}px;
+            font-size: #{16}px;
+            font-weight: 700;
+        }
+        @include mobile {
+            height: #{32}px;
+            padding: 0 #{14}px;
+            padding: 1px #{14 + 2}px 0 #{14}px;
+            font-weight: 700;
+            font-size: #{14}px;
+        }
+        @include laptopMinH {
+            height: #{40}px;
+            padding: 0 #{22}px;
+            font-size: #{16}px;
+            font-weight: 700;
+            @include mobile {
+                height: #{32}px;
+                padding: 0 #{14}px;
+                padding: 1px #{14 + 2}px 0 #{14}px;
+                font-weight: 700;
+                font-size: #{14}px;
+            }
+        }
+
+        &s {
+            display: flex;
+            align-items: center;
+            gap: #{10}px;
+            @include pad {
+                gap: #{5}px;
+            }
+        }
+        &-wrap {
+            border-radius: #{800}px;
+            border: 2px solid #333333;
+            // font-size: #{20}px;
+            // font-weight: 500;
+            // letter-spacing: #{20 * -0.04}px;
+            color: #333333;
+            transition: all .3s;
+            
+            &.active {
+                color: #fff;
+                
+                .modal-tab {
+                    color: #fff;
+                }
+            }
+        }
+    }
+}
+/* //scss 모달 공통 */

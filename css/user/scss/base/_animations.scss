@@ -1,0 +1,36 @@
+
+// animation 에 사용 시
+
+/* scss 애니메이션 @keyframes 모음 */
+
+// @keyframes identifier {
+//     0% {
+//         opacity: 1;
+//     }
+//     90% {
+//         opacity: 1;
+//     }
+//     99% {
+//         opacity: 0;
+//     }
+//     100% {
+//         z-index: 0;
+//         opacity: 0;
+//         display: none;
+//     }
+// }
+
+
+@keyframes bubbleDown {
+    0% {
+    //   top: 35%;
+    right: 90%;
+    }
+    100% {
+    //   top: 50%;
+    right: 100%;
+    }
+}
+
+
+/* //scss 애니메이션 @keyframes 모음 */

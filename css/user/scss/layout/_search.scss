@@ -1,0 +1,132 @@
+
+@use '../main' as *;
+
+
+
+/* scss 검색 박스 */
+
+$colorContainer: #f9f9f9;
+// $colorDateBorder: #ddd;
+
+
+
+.search {
+
+    &-container {
+        display: flex;
+        border-radius: #{20}px;
+        width: 100%;
+        padding: #{60}px;
+        background-color: $colorContainer;
+        @include desktop {
+            gap: #{15}px 0;
+            flex-wrap: wrap;
+        }
+        @include pad {
+            gap: #{10}px 0;
+            border-radius: #{0}px;
+            padding: #{0}px;
+            background-color: transparent;
+        }
+    }
+    &-plate {
+        @include flex-all-center;
+        gap: #{40}px;
+        @include pad {
+            gap: #{$layoutPaddingMobile}px;
+        }
+        &.search-typing-plate {
+            flex: 1;
+            margin-left: 30px;
+            @include desktop {
+                margin-left: unset;
+            }
+        }
+        &.search-btn-plate {
+            margin-left: #{60}px;
+            @include laptop {
+                margin-left: #{10}px;
+            }
+        }
+    }
+    &-radio {
+        &:checked {
+
+            + .radio-icon {
+            }
+        }
+
+        &-wrap {
+        }
+        &-icon {
+            &::before {
+            }
+        }
+        &-txt {
+        }
+    }
+    &-typing {
+
+        &-wrap {
+        }
+        &-box {
+        }
+    }
+    &-select {
+        font-weight: 500;
+
+        &-wrap {
+        }
+    }
+    &-date {
+
+        &-wrap {
+
+            input[type='date'] {
+                min-width: #{210}px;
+                @include pad {
+                    min-width: #{120}px;
+                }
+            }
+        }
+        &-plate {
+            gap: #{10}px;
+            @include desktop {
+                flex: 100%;
+                justify-content: flex-start;
+            }
+        }
+    }
+}
+
+
+.btn-search {
+    @include flex-all-center;
+    gap: 8.5px;
+    height: #{$heightInput}px;
+    border-radius: 5px;
+    border: 1px solid $colorBlackMain;
+    background-color: $colorBlackMain;
+    // padding: #{14}px 21px #{16}px;
+    padding: #{0}px 21px #{0}px;
+    @include pad {
+        height: #{$heightInputPad}px;
+        // padding: #{7}px #{10}px #{9}px;
+        padding: #{0}px #{10}px #{0}px;
+    }
+    
+    .txt {
+        font-weight: 500;
+        color: #fff;
+        @include pad {
+            display: none;
+        }
+    }
+    .icon {
+    } 
+}
+
+
+
+
+/* scss 검색 박스 */

@@ -1,0 +1,581 @@
+
+@use '../main' as *;
+
+
+$colorBorderTyping: #E5E5E5;
+$colorDateBorder: #ddd;
+$colorSelectActive: $colorMain;
+$colorSelectUnactive: #ccc;
+$colorDateBorder: #ddd;
+
+/* scss 폼 */
+
+input {
+    font-weight: 500;
+}
+
+input.date:not([type='date']),
+input[type='date'],
+input.time:not([type='time']),
+input[type='time'] {
+    width: 100%;
+    height: #{$heightInput}px;
+    // border: 1px solid $colorDateBorder;
+    // background-color: #fff;
+    border-radius: 5px;
+    outline: 1px solid transparent;
+    padding: 0 15px;
+    @include pad {
+        // width: #{120 + $heightInput}px;
+        // max-width: calc(100vw - 30px * 2 - #{$heightInput}px * 4);
+        height: #{$heightInputPad}px;
+        font-size: #{$fontsizePad - 2}px;
+        padding: #{0}px #{10}px;
+    }
+    @supports (-webkit-touch-callout: none) {
+        // min-width: 0;
+        // border: unset;
+        background-color: unset;
+        // padding: unset;
+        // text-align: left;
+        -webkit-padding-start: 10px;
+        padding-left: 10px;
+    }
+    &::before {
+        // font-weight: 500;
+        // padding: #{15}px #{17}px #{17}px;
+        // @include pad {
+        //     padding: 0 #{10}px;
+        // }
+        // @supports (-webkit-touch-callout: none) {
+        //     display: none;
+        // }
+        content: unset;
+    }
+    &::after {
+        // @include pad {
+        //     padding: 0 #{10}px;
+        // }
+        // @include mobile {
+        //     padding: 0 #{5}px;
+        // }
+        // @supports (-webkit-touch-callout: none) {
+        //     display: none;
+        // }
+        content: unset;
+    }
+}
+
+
+input.date:not([type='date']),
+input.time:not([type='time']) {
+    &::before {
+        display: none;
+    }
+}
+
+input[type='date']:not([type='date']),
+input[type='time']:not([type='time']) {
+    &::-webkit-date-and-time-value {
+        text-align: left;
+        padding: 0;
+    }
+    &::-webkit-datetime-edit-text,
+    &::-webkit-datetime-edit-year-field,
+    &::-webkit-datetime-edit-month-field,
+    &::-webkit-datetime-edit-day-field {
+        color: $colorBlackMain;
+    }
+}
+
+
+.date-wrap, .time-wrap {
+    position: relative;
+    width: 100%;
+    border: 1px solid $colorDateBorder;
+    background-color: #fff;
+    border-radius: 5px;
+    margin: 0;
+    padding: 0;
+    // @supports (-webkit-touch-callout: none) {
+    //     border: 1px solid $colorDateBorder;
+    //     background-color: #fff;
+    //     border-radius: 5px;
+    // }
+
+    &:not([class*='size-']) {
+        max-width: calc((100% - 10px * 2 - 16px) *0.5);
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: 0px;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 100%;
+        // background: #fff url('/images/user/icon_calendar_black.svg') no-repeat center center / #{$fontsize + 2}px auto;
+        z-index: 0;
+        border-left: 1px solid $colorGray;
+        pointer-events: none;
+        border-radius: 0 5px 5px 0;
+        border-left: 1px solid $colorDateBorder;
+        padding: 0 #{16}px;
+        @include pad {
+            padding: 0 #{10}px;
+        }
+        @include mobile {
+            padding: 0 #{5}px;
+        }
+        @supports (-webkit-touch-callout: none) {
+            // safari 전용 
+        }
+    }
+}
+
+
+.date-wrap {
+    &:has(> input[type='date']:disabled), &:has(> input.date:disabled) {
+        background-color: $colorGrayLightMain;
+        &::before {
+            display: none;
+        }
+        &::after {
+            background: $colorGrayLightMain url('/images/user/icon_calendar_black.svg') no-repeat center center / #{$fontsize + 2}px auto;
+        }
+    }
+    &:has( > input[type='date']) {
+        &::before {
+            content: attr(data-placeholder);
+            position: absolute;
+            top: 50%;
+            right: 0px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+            background-color: #fff;
+            font-family: $Pretendard, sans-serif;
+            color: $colorGray;
+            box-sizing: border-box;
+            font-weight: 500;
+            padding: #{15}px #{17}px #{17}px;
+            @include pad {
+                padding: 0 #{10}px;
+            }
+            @supports (-webkit-touch-callout: none) {
+                // safari 전용
+            }
+        }
+        
+    }
+    &:has(> input[type='date']), &:has(> input.date:not([type='date'])) {
+        &::after {
+            background: #fff url('/images/user/icon_calendar_black.svg') no-repeat center center / #{$fontsize + 2}px auto;
+        }
+    }
+}
+
+.time-wrap {
+    &:has(> input[type='time']:disabled), &:has(> input.time:disabled) {
+        background-color: $colorGrayLightMain;
+        &::before {
+            display: none;
+        }
+        &::after {
+            background: $colorGrayLightMain url('/images/user/icon_clock_black.svg') no-repeat center center / #{$fontsize + 2}px auto;
+        }
+    }
+    &:has(> input[type='time']) {
+        &::before {
+            content: attr(data-placeholder);
+            position: absolute;
+            top: 50%;
+            right: 0px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+            background-color: #fff;
+            font-family: $Pretendard, sans-serif;
+            color: $colorGray;
+            box-sizing: border-box;
+            font-weight: 500;
+            padding: #{15}px #{17}px #{17}px;
+            @include pad {
+                padding: 0 #{10}px;
+            }
+            @supports (-webkit-touch-callout: none) {
+                // safari 전용
+            }
+        }
+        
+    }
+    &:has(> input[type='time']), &:has(> input.time:not([type='date'])) {
+        &::after {
+            background: #fff url('/images/user/icon_clock_black.svg') no-repeat center center / #{$fontsize + 2}px auto;
+        }
+    }
+}
+
+
+.radio {
+    
+    @include input-clear-style;
+    &:checked {
+
+        + .radio-icon {
+            border: 1px solid $colorSelectActive;
+            &::before {
+                background-color: $colorSelectActive;
+            }
+        }
+    }
+
+    &-wrap {
+        @include flex-all-center;
+        gap: 5px;
+        
+        input[type='radio'] {
+            display: none;
+        }
+    }
+    &-icon {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1px solid $colorSelectUnactive;
+        background-color: #fff;
+        padding: 8px;
+        @include pad {
+            width: #{$fontsizePad + 4}px;
+            height: #{$fontsizePad + 4}px;
+            padding: #{4 * 0.75}px;
+        }
+        &::before {
+            content: '';
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
+            background-color: transparent;
+        }
+    }
+    &-txt {
+        line-height: 1;
+        @include pad {
+            font-size: #{$fontsizePad}px;
+        }
+    }
+}
+
+.check {
+    width: 0;
+    
+    @include input-clear-style;
+    &:checked {
+
+        + .check-icon {
+            border: 1px solid $colorSelectActive;
+            &::before {
+                background: url('/images/user/icon_check_green.svg') no-repeat center;
+                background-size: cover;
+            }
+        }
+    }
+
+    &-wrap {
+        @include flex-all-center;
+        gap: 5px;
+
+        input[type='checkbox'] {
+            display: none;
+        }
+    }
+    &-icon {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1px solid $colorSelectUnactive;
+        background-color: #fff;
+        padding: 6px;
+        @include pad {
+            width: #{$fontsizePad + 4}px;
+            min-width: #{$fontsizePad + 4}px;
+            height: #{$fontsizePad + 4}px;
+            padding: #{4 * 0.75}px;
+        }
+        &::before {
+            content: '';
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
+            background: url('/images/user/icon_check_gray.svg') no-repeat center;
+            background-size: cover;
+        }
+    }
+    &-txt {
+        line-height: 1;
+        @include pad {
+            font-size: #{$fontsizePad}px;
+        }
+    }
+}
+
+.typing {
+    @include input-clear-style;    
+    width: 100%;
+    height: 100%;
+    outline: unset;
+
+    &-wrap {
+        position: relative;
+        width: 100%;
+        padding: #{15}px #{17}px #{17}px;
+        @include pad {
+            padding: #{0}px #{10}px;
+        }
+        &:has(.typing) {
+            padding: 0;
+
+            .typing {
+                width: 100%;
+                height: 100%;
+                padding: #{15}px #{17}px #{17}px;
+                @include pad {
+                    padding: #{0}px #{10}px;
+                }
+            }
+        }
+        &:has(.typing:focus),
+        &:has(.select:open) {
+            border: 1px solid $colorBlackMain;
+        }
+        &:has(.typing:disabled) {
+            background-color: rgba($colorBlackMain, 0.05);
+        }
+        &:has(> input:disabled), &:has(select:disabled) {
+            background-color: rgba($colorBlackMain, 0.05);
+
+            input, select {
+                background-color: transparent;
+            }
+        }
+        &:has(select:not(:has(option))) {
+            background-color: rgba($colorBlackMain, 0.05);
+
+            input, select {
+                background-color: transparent;
+            }
+        }
+    }
+    &-box {
+        display: flex;
+        width: 100%;
+        height: #{$heightInput}px;
+        border-radius: 5px;
+        border: 1px solid $colorBorderTyping;
+        background-color: #FFFFFF;
+        // padding: 12px 17px 13px;
+        &:has(textarea) {
+            height: auto;
+            min-height: #{300}px;
+        }
+        @include pad {
+            height: #{$heightInputPad}px;
+            // padding: #{12 - 4}px #{17 - 4}px #{13 - 4}px;
+        }
+
+    }
+}
+
+.select {
+    position: relative;
+    @include input-clear-style;
+    width: 100%;
+    padding: 0 #{15}px;
+    outline: unset;
+    @include pad {
+        font-size: #{$fontsizePad}px;
+        padding: 0 #{10}px;
+    }
+    
+    &-wrap {
+        position: relative;
+        display: flex;
+        width: 100%;
+        &:has(.select:open) {
+            &::after {
+                transform: translateY(-50%) rotate(180deg);
+            }
+        }
+        &:has(+ *) {
+            max-width: 108px;
+            @include pad {
+                max-width: 80px;
+            }
+        }
+        &::after {
+            content: '';
+            // position: relative;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: block;
+            width: 12px;
+            height: 100%;
+            background: url('/images/user/icon_arrow_bottom_black.svg') no-repeat center;
+            // margin-right: 20px;
+            transition: transform .3s;
+            pointer-events: none;
+            @include pad {
+                width: #{12 - 2}px;
+                right: #{20 - 8}px;
+            }
+        }
+        
+        + .typing-wrap {
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 1px;
+                height: 100%;
+                background-color: #DDDDDD;
+            }
+        }
+    }
+}
+
+.sect-cate {
+    &.date {
+
+        .detail-cate-plate {
+            flex-wrap: wrap;
+        }
+        .date-wrap {
+            @include pad {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            + .img-wrap {
+                width: 16px;
+                @include pad {
+                    width: 12px;
+                }
+            }
+        }
+        .time-wrap {
+            &:has(+ .img-wrap) {
+                @include pad {
+                    max-width: calc((100% - 12px - 10px * 2) * 0.5);
+                }
+                
+                ~ .time-wrap {
+                    @include pad {
+                        max-width: calc((100% - 12px - 10px * 2) * 0.5);
+                    }
+                }
+            }
+
+            + .img-wrap {
+                width: 16px;
+                @include pad {
+                    width: 12px;
+                }
+            }
+        }
+
+        img {
+            width: 100%;
+        }
+    }
+}
+
+.detail {
+
+    &-plate {
+        display: flex;
+        flex-direction: column;
+        gap: #{11}px;
+        flex-wrap: wrap;
+        padding: #{30}px #{40}px;
+        @include pad {
+            padding: #{15}px;
+        }
+    }
+    &-cate {
+
+        &-plate {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: #{10}px;
+            &:has(.radio-wrap) {
+                gap: #{20}px;
+                flex-wrap: wrap;
+            }
+            &:has(.info-wrap) {
+                gap: #{20}px;
+                flex-wrap: wrap;
+            }
+        }
+        &-box {
+            
+            .txt {
+                font-weight: 500;
+                color: $colorBlackMain;
+                
+                .point {
+                    font-weight: 700;
+                    font-size: #{$fontsize + 4}px;
+                    letter-spacing: -#{($fontsize + 4) * 0.05}px;
+                    color: $colorGreenMain;
+                }
+            }
+        }
+        &-name {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            font-size: #{$fontsize - 2}px;
+            letter-spacing: -#{($fontsize - 2) * 0.05}px;
+            color: rgba(#000, 0.502);
+            @include pad {
+                font-size: #{$fontsize - 2 - 3}px;
+                letter-spacing: -#{($fontsize - 2 - 3) * 0.05}px;
+            }
+        }
+        &-cont {
+            display: flex;
+            &:has(.info-wrap) {
+                @include pad {
+                    flex-wrap: wrap;
+                    gap: 5px;
+                }
+
+                .detail-cate-plate {
+                    @include pad {
+                        flex: 0 0 100%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* scss 폼 */

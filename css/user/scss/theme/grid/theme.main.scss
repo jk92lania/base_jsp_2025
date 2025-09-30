@@ -1,0 +1,58 @@
+
+@use '../../abstracts/index' as *;
+
+/* scss 수정 */
+
+.wrap {
+
+    &-main {
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(#{$layoutPaddingLaptop}px, auto) minmax(auto, #{$sizeLayout}px) minmax(#{$layoutPaddingLaptop}px, auto);
+        grid-template-rows: #{$headerH}px minmax(200px, auto) 300px;
+        
+        .header {
+            grid-column: 1 / 4;
+            grid-row: 1 / 2;
+            background-color: rgba($colorTurquoise, 0.2);
+        }
+        .main {
+            grid-column: 1 / 4;
+            grid-row: 2 / 3;
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(#{$layoutPaddingLaptop}px, auto) repeat(10, minmax(auto, #{$sizeLayout * 0.1}px)) minmax(#{$layoutPaddingLaptop}px, auto);
+            
+            &-full {
+                grid-column: 1 / 13;
+                background-color: rgba($colorBlueDark, 0.6);
+            }
+        }
+        .side {
+    
+            &-left {
+                grid-column: 1 / 2;
+                background-color: rgba($color: $colorOrange, $alpha: 0.8);
+            }
+            &-right {
+                grid-column: 3 / 4;
+                background-color: rgba($color: $colorOrange, $alpha: 0.8);
+            }
+        }
+        .footer {
+            grid-column: 1 / 4;
+            grid-row: 3 / 4;
+                background-color: rgba($color: $colorOrangeDark, $alpha: 0.8);
+            }
+            .sect {
+                
+                &-layout {
+                    grid-column: 2 / 12;
+                    background-color: rgba($colorblueLight, 0.4);
+            }
+        }
+    }
+
+}
+
+/* //scss 수정 */

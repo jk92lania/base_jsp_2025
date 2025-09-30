@@ -1,0 +1,58 @@
+
+@use '../abstracts/' as *;
+
+
+/* scss 태그 */
+// $tagBorderRadius: 800;
+// $tagFontSize: 11;
+// $tagLetterSpacingScale: 0.07;
+$tagBorderRadius: $borderRadius;
+$tagFontSize: 14;
+$tagLetterSpacingScale: 0;
+$tagPadY: 13;
+$tagPadX: 7;
+
+.tag {
+    font-size: #{$tagFontSize}px;
+    letter-spacing: -#{$tagFontSize * $tagLetterSpacingScale}px;
+    
+    &-wrap {
+        position: relative;
+        @include flex-all-center;
+        border-radius: #{$tagBorderRadius}px;
+        padding: #{$tagPadX}px #{$tagPadY}px #{$tagPadX}px;
+        &.turquoise {
+            border: 1px solid $colorTurquoiseMain;
+            color: $colorTurquoiseMain;
+        }
+        &.orange {
+            border: 1px solid $colorOrangeMain;
+            color: $colorOrangeMain;
+        }
+        &.orangedark {
+            border: 1px solid $colorOrangeDarkMain;
+            color: $colorOrangeDarkMain;
+        }
+        &.bluedark {
+            border: 1px solid $colorBlueDarkMain;
+            color: $colorBlueDarkMain;
+        }
+        &.bg-turquoise {
+            background-color: $colorTurquoiseMain;
+            color: #fff;
+        }
+        &.bg-orange {
+            background-color: $colorOrangeMain;
+            color: #fff;
+        }
+        &.bg-orangedark {
+            background-color: $colorOrangeDarkMain;
+            color: #fff;
+        }
+        &.bg-bluedark {
+            background-color: $colorBlueDarkMain;
+            color: #fff;
+        }
+    }
+}
+/* scss 태그 */
